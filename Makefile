@@ -27,3 +27,7 @@ clean:
 	rm -f $(OBJ)
 	rm -f $(DEP)
 	rm -f ./bin/app
+	rm -f ../layer_starter_tests/altered_file_path_1 
+	rm -f ../layer_starter_tests/altered_file_path_2
+	rm -f ../layer_starter_tests/Whatever.txt
+	rm -f ../layer_starter_tests/diced_gcode.gcode

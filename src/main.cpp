@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include <sstream>
-
+#include <filesystem>
 
 
 
@@ -214,7 +214,13 @@ void updateZValues(std::string* inputFile, std::string* outputFile)
 int main()
 {
 
-    std::string filePath = "C:\\Users\\Bob-Standby\\Downloads\\PI3MK2_deskrighttestV4.90deg.gcode";
+    std::string filePath = "/home/capts/layer_starter_tests/target_file.gcode";
+
+    
+////////////
+std::cout << "Trying to open:\n" << filePath << '\n';
+std::cout << "Exists? " << std::filesystem::exists(filePath) << '\n';
+////////////
 
     std::ifstream inputFile(filePath);
 
@@ -224,8 +230,8 @@ int main()
             return 1;
         }
 
-    std::string alteredFilePath = ("C:\\Users\\Bob-Standby\\Downloads\\TEST_ALTERED_FILE_001.txt");
-    std::string alteredFilePath_2 = ("C:\\Users\\Bob-Standby\\Downloads\\TEST_ALTERED_FILE_002.txt");
+    std::string alteredFilePath = ("/home/capts/layer_starter_tests/altered_file_path_1");
+    std::string alteredFilePath_2 = ("/home/capts/layer_starter_tests/altered_file_path_2");
 
     std::ofstream outputFile(alteredFilePath);
     std::ofstream outputFile_2(alteredFilePath_2);
@@ -269,11 +275,11 @@ int main()
     std::string combinedFileSufix;
     std::cout<<"File name: ";
     std::cin>>combinedFileSufix;
-    std::string combinedFilePrefix = ("C:\\Users\\Bob-Standby\\Downloads\\");
+    std::string combinedFilePrefix = ("/home/capts/layer_starter_tests/");
     std::string combinedFileType = (".gcode");
 
-    std::string combinedFile = ("C:\\Users\\Bob-Standby\\Downloads\\Whatever.txt"); // + combinedFileSufix + combinedFileType;
-    std::string modFinal = ("C:\\Users\\Bob-Standby\\Downloads\\") + combinedFileSufix + combinedFileType;;
+    std::string combinedFile = ("/home/capts/layer_starter_tests/Whatever.txt"); // + combinedFileSufix + combinedFileType;
+    std::string modFinal = ("/home/capts/layer_starter_tests/") + combinedFileSufix + combinedFileType;;
 
     // Append files
     appendFiles(&alteredFilePath, &alteredFilePath_2, &combinedFile);
