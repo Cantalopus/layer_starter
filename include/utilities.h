@@ -6,29 +6,29 @@ double add(double a, double b);
 
 void 
     savePrologue        (
-                                  std::string* inputFileName, 
-                                  std::string* outputFileName, 
-                                  std::string* pattern
+                                  std::string*, 
+                                  std::string*, 
+                                  std::string*
                         );
 
 void 
     extractFromMeshToEnd(
-                            const std::string* inputFileName, 
-                                  std::string* outputFileName, 
-                                  int          targetLayer
+                            const std::string*, 
+                                  std::string*, 
+                                  int
                         );
 
 void 
     appendFiles         (
-                                  std::string* epilogueFile, 
-                                  std::string* prologueFile, 
-                                  std::string* combinedFile
+                                  std::string*, 
+                                  std::string*, 
+                                  std::string*
                         );
 
 void 
     updateZValues       (
-                                  std::string* inputFile, 
-                                  std::string* outputFile
+                                  std::string*, 
+                                  std::string*
                         );
 
 
