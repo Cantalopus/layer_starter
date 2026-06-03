@@ -1,6 +1,6 @@
 #pragma once
 
-
+#include <string>
 
 double add(double a, double b);
 
@@ -13,4 +13,3 @@ void appendFiles(std::string* epilogueFile, std::string* prologueFile, std::stri
 void updateZValues(std::string* inputFile, std::string* outputFile);
 
 
-    
