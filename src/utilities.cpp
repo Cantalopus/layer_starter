@@ -56,7 +56,7 @@ void extractFromMeshToEnd(const std::string* inputFileName, std::string* outputF
     }
 
     std::string line;
-    std::vector<std::string> buffer; // Buffer to hold lines after the last `;MESH` line
+    std::vector<std::string> buffer;
     std::string lastMeshLine;
     std::string targetLayerLine = ";LAYER:" + std::to_string(targetLayer);
     bool foundLayer = false;
@@ -96,42 +96,34 @@ void extractFromMeshToEnd(const std::string* inputFileName, std::string* outputF
     outputFile.close();
 }
 
-void appendFiles(std::string* epilogueFile, std::string* prologueFile, std::string* combinedFile) 
-{
-    std::ifstream inputFile1(*epilogueFile); // File with the epilogue
-    if (!inputFile1.is_open()) 
-    {
+void appendFiles(std::string* epilogueFile, std::string* prologueFile, std::string* combinedFile){
+    std::ifstream inputFile1(*epilogueFile); 
+    if (!inputFile1.is_open()){
         std::cerr << "Error: Could not open file " << epilogueFile << std::endl;
         return;
     }
 
-    std::ifstream inputFile2(*prologueFile); // File with the prologue
-    if (!inputFile2.is_open()) 
-    {
+    std::ifstream inputFile2(*prologueFile);
+    if (!inputFile2.is_open()){
         std::cerr << "Error: Could not open file " << prologueFile << std::endl;
         inputFile1.close();
         return;
     }
 
-    std::ofstream outputFile(*combinedFile); // Output file
-    if (!outputFile.is_open()) 
-    {
+    std::ofstream outputFile(*combinedFile);
+    if (!outputFile.is_open()){
         std::cerr << "Error: Could not create file " << combinedFile << std::endl;
         inputFile1.close();
         inputFile2.close();
         return;
     }
 
-    // Copy contents of the epilogue file into the output file
     std::string line;
-    while (std::getline(inputFile1, line)) 
-    {
+    while (std::getline(inputFile1, line)){
         outputFile << line << "\n";
     }
 
-    // Copy contents of the prologue file into the output file
-    while (std::getline(inputFile2, line)) 
-    {
+    while (std::getline(inputFile2, line)){
         outputFile << line << "\n";
     }
 
@@ -142,25 +134,22 @@ void appendFiles(std::string* epilogueFile, std::string* prologueFile, std::stri
     outputFile.close();
 }
 
-void updateZValues(std::string* inputFile, std::string* outputFile) 
-{
-    std::ifstream inFile ( *inputFile);  // Open input file
-    std::ofstream outFile(*outputFile); // Open output file
+void updateZValues(std::string* inputFile, std::string* outputFile){
+    std::ifstream inFile (*inputFile);  
+    std::ofstream outFile(*outputFile);
 
-    if (!inFile) 
-    {
+    if (!inFile){
         std::cerr << "Error opening input file!" << std::endl;
         return;
     }
 
-    if(!outFile) 
-    {
+    if(!outFile){
         std::cerr << "Error opening output file!" << std::endl;
         return;
     }
 
     std::string line;
-    double zValue;  // Starting Z value
+    double zValue; 
     std::cout<<"Enter starting Z value: ";
     std::cin>>zValue;
 
@@ -168,31 +157,25 @@ void updateZValues(std::string* inputFile, std::string* outputFile)
     std::cout<<"Enter Z increment value: ";
     std::cin>>zIncrementValue;
 
-    while (std::getline(inFile, line)) {
-        // Search for 'Z' in the line
+    while (std::getline(inFile, line)){
         size_t pos = line.find('Z');
         
-        while (pos != std::string::npos) {
-            // Extract the substring after 'Z'
+        while (pos != std::string::npos){
             std::string afterZ = line.substr(pos + 1);
             
-            // Check if the next character is a number (valid Z value)
             std::istringstream iss(afterZ);
             double tempZ;
-            if (iss >> tempZ) {
-                // If a valid Z value is found, update it
+            if (iss >> tempZ){
                 std::string newZValue = "Z" + std::to_string(zValue);
-                line.replace(pos, afterZ.find_first_of(' '), newZValue);  // Replace Z value in the line
-                zValue += zIncrementValue;  // Increment Z value by 0.4
-                break;  // Only replace the first Z value found
+                line.replace(pos, afterZ.find_first_of(' '), newZValue);
+                zValue += zIncrementValue;
+                break;
             }
-            pos = line.find('Z', pos + 1);  // Look for the next 'Z' if exists
+            pos = line.find('Z', pos + 1);
         }
-
-        // Write the modified line to the output file
         outFile << line << std::endl;
     }
 
-    inFile.close();  // Close input file
-    outFile.close();  // Close output file
+    inFile.close();  
+    outFile.close();  
 }
