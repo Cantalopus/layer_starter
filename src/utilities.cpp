@@ -18,24 +18,19 @@ void savePrologue(std::string* inputFileName, std::string* outputFileName, std::
     std::string line;
     bool patternFound = false;
 
-    if(!inputFile.is_open())
-    {
+    if(!inputFile.is_open()){
         std::cerr<<"Error: Unable to open input file."<<std::endl;
         return;
     }
 
-    if(!outputFile.is_open())
-    {
+    if(!outputFile.is_open()){
         std::cerr<<"Error: Unable to open output file."<<std::endl;
         return;
     }
 
-    while(std::getline(inputFile, line))
-    {
+    while(std::getline(inputFile, line)){
         outputFile<<line<<'\n';
-
-        if(line.find(*pattern) == 0)
-        {
+        if(line.find(*pattern) == 0){
             patternFound = true;
             break;
         }
@@ -48,13 +43,13 @@ void savePrologue(std::string* inputFileName, std::string* outputFileName, std::
 
 void extractFromMeshToEnd(const std::string* inputFileName, std::string* outputFileName, int targetLayer) {
     std::ifstream inputFile(*inputFileName);
-    if (!inputFile.is_open()) {
+    if (!inputFile.is_open()){
         std::cerr << "Error: Could not open file " << inputFileName << std::endl;
         return;
     }
 
     std::ofstream outputFile(*outputFileName);
-    if (!outputFile.is_open()) {
+    if (!outputFile.is_open()){
         std::cerr << "Error: Could not create file " << outputFileName << std::endl;
         inputFile.close();
         return;
@@ -67,44 +62,33 @@ void extractFromMeshToEnd(const std::string* inputFileName, std::string* outputF
     bool foundLayer = false;
     bool copyLines = false;
 
-    while (std::getline(inputFile, line)) {
-        // Track the last ";MESH" line
-        if (line.rfind(";MESH", 0) == 0) 
-        {
-            // Line starts with ";MESH"
+    while (std::getline(inputFile, line)){
+        if (line.rfind(";MESH", 0) == 0){
             lastMeshLine = line;
-            buffer.clear(); // Clear the buffer since this is a new `;MESH` line
+            buffer.clear(); 
         }
 
-        // Add lines to the buffer after the last `;MESH` line
-        if (!lastMeshLine.empty()) 
-        {
+        if (!lastMeshLine.empty()){
             buffer.push_back(line);
         }
 
-        // Check for the target layer
-        if (line == targetLayerLine) 
-        {
+        if (line == targetLayerLine){
             foundLayer = true;
             break;
         }
     }
 
-    // Write the buffered lines (from the last `;MESH` to the target `;LAYER:` line) to the output file
-    if (foundLayer && !lastMeshLine.empty()) {
-        for (const auto& bufferedLine : buffer) 
-        {
+    if (foundLayer && !lastMeshLine.empty()){
+        for (const auto& bufferedLine : buffer){
             outputFile << bufferedLine << "\n";
         }
 
-        // Copy the rest of the file starting from the target layer
-        while (std::getline(inputFile, line)) 
-        {
+        while (std::getline(inputFile, line)){
             outputFile << line << "\n";
         }
 
         std::cout << "Prologue has been written to " << *outputFileName << "." << std::endl;
-    } else {
+    }else{
         std::cerr << "Error: Layer " << targetLayer << " not found, or no `;MESH` line exists before it." << std::endl;
     }
 
